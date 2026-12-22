@@ -165,6 +165,8 @@ function getFaq(lang: string): { title: string; items: { q: string; a: string }[
 }
 
 function buildStaticBody(meta: LangMeta, lang: string): string {
+  // Même règle que client/src/lib/localeLinks.ts : site allemand pour la page allemande.
+  const brandSite = lang === "de" ? "oldamsterdam.de" : "oldamsterdam.com";
   const faq = getFaq(lang);
   // Texte « Histoire » : même source que le site (client/src/lib/i18n.ts).
   const story = (translations[lang as keyof typeof translations] ?? translations.en).brandStory;
@@ -211,7 +213,7 @@ function buildStaticBody(meta: LangMeta, lang: string): string {
           <h2>${escText(faq.title)}</h2>
           ${faqHtml}
         </section>
-        <p><a href="https://oldamsterdam.com">oldamsterdam.com</a></p>
+        <p><a href="https://${brandSite}">${brandSite}</a></p>
         <nav aria-label="Language selection">
           ${otherLinks}
         </nav>

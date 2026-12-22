@@ -668,7 +668,7 @@ export const translations = {
       subtitle: "Reif im Geschmack, jung im Herzen.",
       descriptionLine1: "Reif im Geschmack, jung im Herzen.",
       descriptionLine2: "Der legendäre Premium Gouda Old Amsterdam ist endlich in der Schweiz erhältlich.",
-      richText: "Old Amsterdam – der perfekte Hartkäse für Ihren Apéro. Old Amsterdam ist ein gereifter Premium Gouda mit einem einzigartig intensiven Geschmack und charakteristischen Reifekristallen. Der ikonische gereifte Käse aus den Niederlanden erwartet Sie ab heute bei Coop und MANOR FOOD. Entdecken Sie alle Sorten auf oldamsterdam.com.",
+      richText: "Old Amsterdam – der perfekte Hartkäse für Ihren Apéro. Old Amsterdam ist ein gereifter Premium Gouda mit einem einzigartig intensiven Geschmack und charakteristischen Reifekristallen. Der ikonische gereifte Käse aus den Niederlanden erwartet Sie ab heute bei Coop und MANOR FOOD. Entdecken Sie alle Sorten auf oldamsterdam.de.",
       cta: "Unsere Produkte Entdecken"
     },
     products: {
@@ -818,7 +818,7 @@ export const translations = {
       privacy: "Datenschutzrichtlinie",
       terms: "Allgemeine Geschäftsbedingungen",
       copyright: "Copyright © 2026 Old Amsterdam BV",
-      learnMoreMobile: "Mehr erfahren auf oldamsterdam.com",
+      learnMoreMobile: "Mehr erfahren auf oldamsterdam.de",
       switzerlandSection: "Old Amsterdam Schweiz",
       whereToBuy: "Wo kaufen",
       faqShort: "FAQ"
