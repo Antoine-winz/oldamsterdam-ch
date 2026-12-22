@@ -41,14 +41,14 @@ export default function HeroSection() {
   const [panelOpen, setPanelOpen] = useState(false);
   const [geoLoading, setGeoLoading] = useState(false);
 
-  const doSearchByCoords = useCallback(async (lat: number, lon: number, r: RetailerFilter) => {
+  const doSearchByCoords = useCallback(async (lat: number, lon: number, r: RetailerFilter, label?: string) => {
     setGeoLoading(true);
     setError('');
     try {
       const resp = await fetch(`/api/stores/nearest?lat=${lat}&lon=${lon}&retailer=${r}&limit=5`);
       if (!resp.ok) throw new Error();
       const data: SearchResult = await resp.json();
-      setResult({ ...data, location: { ...data.location, label: tw.yourLocation } });
+      setResult({ ...data, location: { ...data.location, label: label ?? tw.yourLocation } });
       setPanelOpen(true);
     } catch {
       setError(tw.errorFetching);
@@ -101,7 +101,11 @@ export default function HeroSection() {
   }, [tw]);
 
   const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); doSearch(query, retailer); };
-  const handleFilterChange = (r: RetailerFilter) => { setRetailer(r); if (result) doSearch(query, r); };
+  const handleFilterChange = (r: RetailerFilter) => {
+    setRetailer(r);
+    // Le filtre repart du lieu affiché (texte ou position), pas du champ de saisie.
+    if (result) doSearchByCoords(result.location.lat, result.location.lon, r, result.location.label);
+  };
   const closePanel = () => setPanelOpen(false);
   const mapsUrl = (addr: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
   const storeKey = (s: StoreResult) => s.debitor ?? String(s.id);
@@ -250,6 +254,7 @@ export default function HeroSection() {
                 <button
                   key={fb.key}
                   onClick={() => handleFilterChange(fb.key)}
+                  disabled={loading || geoLoading}
                   data-testid={`button-filter-hero-${fb.key}`}
                   className={[
                     'px-3 py-1.5 rounded-md text-sm font-body font-medium transition-colors',
@@ -262,17 +267,17 @@ export default function HeroSection() {
             </div>
 
             <div className="overflow-y-auto flex-1 px-4 py-2">
-              {loading && (
+              {(loading || geoLoading) && (
                 <div className="flex justify-center py-8">
                   <span className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                 </div>
               )}
-              {!loading && result.stores.length === 0 && (
+              {!loading && !geoLoading && result.stores.length === 0 && (
                 <p className="text-center text-white/50 py-8 text-sm font-body" data-testid="text-no-results-hero">
                   {tw.noResults}
                 </p>
               )}
-              {!loading && result.stores.map((store, idx) => {
+              {!loading && !geoLoading && result.stores.map((store, idx) => {
                 const isCoop = store.retailer === 'Coop';
                 const key = storeKey(store);
                 return (

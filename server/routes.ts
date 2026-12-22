@@ -746,7 +746,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Date de dernière modification du contenu (à changer à chaque mise à jour du texte ou des visuels).
   // Ne pas utiliser la date du jour : Google ignorerait une date qui change à chaque requête.
-  const SITE_CONTENT_DATE = "2026-11-23";
+  const SITE_CONTENT_DATE = "2026-12-22";
 
   app.get("/sitemap.xml", (_req, res) => {
     const base = "https://oldamsterdam.ch";
@@ -764,7 +764,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     </image:image>`).join('');
     const hreflangBlock = languages.map(lang =>
       `    <xhtml:link rel="alternate" hreflang="${lang}-ch" href="${base}/${lang}/"/>`
-    ).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${base}/"/>`;
+    ).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${base}/en/"/>`;
 
     const urls = languages.map(lang => `
   <url>

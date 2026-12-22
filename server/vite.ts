@@ -412,6 +412,9 @@ export function serveStatic(app: Express) {
   // 302 et non 301 : la destination dépend du navigateur.
   app.get("/", (req, res) => {
     res.vary("Accept-Language");
+    // Sans Accept-Language (cas de Googlebot) : 301 vers /en/. Avec un 302, Google
+    // indexait la racine à la place de la page anglaise (Search Console, 22.12.2026).
+    if (!req.headers["accept-language"]) return res.redirect(301, "/en/");
     res.redirect(302, `/${pickLangFromAcceptLanguage(req.headers["accept-language"])}/`);
   });
 
